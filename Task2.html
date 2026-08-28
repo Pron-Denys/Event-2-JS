@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        dl {
+            border:3px solid rgba(10, 10, 85, 0.793);
+            border-bottom: none;
+        }
+
+        dt {
+            font-weight:bold;
+            background-color: rgba(63, 63, 255, 0.721);
+            color: aliceblue;
+            padding: 5px;
+            border-bottom: 3px solid rgba(10, 10, 85, 0.793);
+        }
+
+        dd {
+            margin-left: 0px;
+            background-color: skyblue;
+            padding: 5px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <dl id="list">
+        <dt>What is Lorem Ipsum?</dt>
+        <dd id="What is Lorem Ipsum?">One Lorem ipsum Lorem ipsum dolor sit, amet consectetur adipisicing elit. Distinctio error officia amet,
+            optio ut voluptates pariatur accusamus consequatur totam incidunt maxime excepturi, soluta libero
+            recusandae? Esse illum molestias corporis optio!dolor sit amet consectetur, adipisicing elit. Aut, quidem
+            eum fugiat debitis saepe mollitia optio, rerum ipsum exercitationem nam aliquid aliquam deserunt cum impedit
+            in aspernatur? Iusto, explicabo perspiciatis!</dd>
+        <dt>Why do we use it?</dt>
+        <dd id="Why do we use it?">It is a long Lorem, Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim quis voluptatem harum
+            explicabo architecto, reiciendis, ea aliquam amet labore asperiores expedita illum aliquid beatae culpa
+            reprehenderit dolore, voluptas iste nulla?ipsum dolor sit amet consectetur adipisicing elit. Illum quae eius
+            error optio qui a alias distinctio quidem ut pariatur nisi commodi dolor unde quas ad sed magni, placeat
+            debitis?</dd>
+        <dt>Where does it come from?</dt>
+        <dd id="Where does it come from?">Two Lorem ipsum dolor sit amet Lorem, ipsum dolor sit amet consectetur adipisicing elit. Iusto voluptatem
+            nulla sint quo libero ducimus at ab cupiditate laborum, maiores itaque unde porro voluptates quis harum cum
+            praesentium atque alias.consectetur adipisicing elit. Iste odio nihil fugit adipisci, asperiores modi
+            consequuntur a incidunt ipsum dicta corporis mollitia ullam doloribus dolore nesciunt quis quas
+            necessitatibus quod?</dd>
+        <dt>Where can i get some?</dt>
+        <dd id="Where can i get some?">Four Lorem ipsum dolor sit, amet consectetur adipisicing elit. Excepturi aliquam numquam ipsum esse pariatur
+            obcaecati incidunt at libero delectus sit, autem sunt corporis aliquid illum accusantium minima vero quia
+            nihil?Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente, corporis officiis consectetur eos
+            ad neque fugiat molestias, maxime quam dolor recusandae rem. Animi obcaecati hic alias, voluptatem porro
+            harum! Consequatur?</dd>
+    </dl>
+    <script>
+        "use strict";
+        const list = document.getElementById("list");
+        let tempElement = null;
+        function itemClick(event) {
+            const element = document.getElementById(event.target.innerText);
+            if (tempElement !== null) {
+                tempElement.style.borderBottom = "none";
+                tempElement.style.display = "none";
+            }
+            element.style.borderBottom = "3px solid rgba(10, 10, 85, 0.793)";
+            element.style.display = "block";
+            tempElement = element;
+        }
+
+        list.addEventListener("click", itemClick);
+    </script>
+</body>
+
+</html>

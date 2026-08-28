@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form name="form1">
+        Enter your name (name can't, contain digits):<br/>
+        <input type="text" name="text1">
+    </form>
+    <div id="div1"></div>
+    <script>
+        "use strict";
+        const text1 = form1.text1;
+        function keyPress(event) {
+            event.preventDefault();
+            let temp = String.fromCharCode(event.keyCode);
+            if ("NaN" === String(parseInt(temp))) {
+                text1.value += temp;
+            }
+        }
+        text1.addEventListener("keypress", keyPress);
+    </script>
+</body>
+</html>
